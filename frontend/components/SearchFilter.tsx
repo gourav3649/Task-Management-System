@@ -16,14 +16,14 @@ export default function SearchFilter({ search, status, onSearchChange, onStatusC
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search tasks by title..."
-          className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
         />
       </div>
       <div className="sm:w-48">
         <select
           value={status}
           onChange={(e) => onStatusChange(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-gray-900"
         >
           <option value="">All Tasks</option>
           <option value="PENDING">Pending</option>
