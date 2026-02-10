@@ -36,21 +36,17 @@ export default function DashboardPage() {
   const fetchTasks = async () => {
     try {
       setLoading(true);
-      const params: any = { page, limit };
+      const params: { page: number; limit: number; search?: string; status?: string } = { page, limit };
       if (search) params.search = search;
       if (status) params.status = status;
 
-      console.log('Fetching tasks with params:', params);
       const response = await api.get('/tasks', { params });
-      console.log('Tasks response:', response.data);
       setTasks(response.data.tasks || []);
       setTotalPages(response.data.totalPages || 1);
       setTotalTasks(response.data.total || 0);
       setTotalPending(response.data.stats?.totalPending || 0);
       setTotalCompleted(response.data.stats?.totalCompleted || 0);
     } catch (error: any) {
-      console.error('Fetch tasks error:', error);
-      console.error('Error response:', error.response);
       if (error.response?.status === 401) {
         router.push('/login');
       } else {
@@ -74,7 +70,7 @@ export default function DashboardPage() {
 
   const handleUpdateTask = async (id: string, data: { title?: string; description?: string; status?: string }) => {
     try {
-      await api.put(`/tasks/${id}`, data);
+      await api.patch(`/tasks/${id}`, data);
       toast.success('Task updated successfully');
       fetchTasks();
     } catch (error) {
@@ -139,7 +135,7 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       <Toaster position="top-right" />
-      
+
       {/* Navbar */}
       <nav className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -157,7 +153,7 @@ export default function DashboardPage() {
 
       {/* Dashboard Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
+
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div className="bg-white rounded-lg shadow-md p-6">
@@ -198,7 +194,7 @@ export default function DashboardPage() {
           <h2 className="text-xl font-semibold mb-4 text-gray-800">
             Your Tasks {search || status ? '(Filtered)' : ''}
           </h2>
-          
+
           {loading ? (
             <div className="text-center py-12">
               <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>

@@ -5,7 +5,7 @@ A full-stack task management application built with Node.js, TypeScript, Express
 ## Features
 
 ### Authentication
-- ✅ User registration with email, password, and name
+- ✅ User registration with email and password (name optional)
 - ✅ Secure login with JWT authentication
 - ✅ Access token (15 minutes) and refresh token (7 days) rotation
 - ✅ HttpOnly cookies for refresh tokens
@@ -44,7 +44,7 @@ A full-stack task management application built with Node.js, TypeScript, Express
 - **CORS**: Configured for localhost:3000
 
 ### Frontend
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **HTTP Client**: Axios with interceptors
